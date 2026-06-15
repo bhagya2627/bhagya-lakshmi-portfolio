@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Premium AI Theme Color Palette */
+  --color-slate-50: #F8FAFC;         /* Soft Off-White Background */
+  --color-slate-100: #F1F5F9;
+  --color-slate-200: #E2E8F0;        /* Borders */
+  --color-slate-300: #CBD5E1;
+  --color-slate-400: #94A3B8;
+  --color-slate-500: #64748B;        /* Text Secondary */
+  --color-slate-600: #475569;
+  --color-slate-705: #334155;
+  --color-slate-800: #1E293B;        /* Text Primary */
+  --color-slate-900: #111827;        /* Secondary Dark / Dark Card bg */
+  --color-slate-950: #0A0F1D;        /* Deep Space Navy / Dark mode canvas */
+
+  /* Overrides for purple to map exactly to Soft Purple (#7C3AED) and premium variants */
+  --color-purple-50: #F5F3FF;
+  --color-purple-100: #EDE9FE;
+  --color-purple-200: #DDD6FE;
+  --color-purple-300: #C4B5FD;       /* Secondary Light Purple */
+  --color-purple-400: #A78BFA;       /* Muted Purple Accent */
+  --color-purple-500: #8B5CF6;       /* Medium Purple */
+  --color-purple-600: #7C3AED;       /* EXACT Soft Purple Accent */
+  --color-purple-700: #6D28D9;
+  --color-purple-800: #5B21B6;
+  --color-purple-900: #4C1D95;
+  --color-purple-950: #2E1065;
+
+  /* Overrides for indigo to map exactly to Premium Royal Blue (#2563EB) and variants */
+  --color-indigo-50: #EFF6FF;
+  --color-indigo-100: #DBEAFE;
+  --color-indigo-200: #BFDBFE;
+  --color-indigo-300: #93C5FD;
+  --color-indigo-400: #60A5FA;
+  --color-indigo-500: #3B82F6;
+  --color-indigo-600: #2563EB;       /* EXACT Royal Blue Accent */
+  --color-indigo-700: #1D4ED8;
+  --color-indigo-800: #1E40AF;
+  --color-indigo-900: #1E3A8A;
+  --color-indigo-950: #172554;
+
+  /* Premium Teal Accents (#14B8A6) */
+  --color-teal-50: #F0FDFA;
+  --color-teal-100: #CCFBF1;
+  --color-teal-200: #99F6E4;
+  --color-teal-300: #5EEAD4;
+  --color-teal-400: #2DD4BF;
+  --color-teal-500: #14B8A6;         /* EXACT Teal Accent */
+  --color-teal-600: #0D9488;
+  --color-teal-700: #0F766E;
+  --color-teal-800: #115E59;
+  --color-teal-900: #134E4A;
+}
+
+@layer utilities {
+  /* Premium Glassmorphism classes adapted for modern, high-trust AI look */
+  .glass-panel-light {
+    background: rgba(248, 250, 252, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(226, 232, 240, 0.7);
+  }
+
+  .glass-panel-dark {
+    background: rgba(10, 15, 29, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(37, 99, 235, 0.12);
+  }
+
+  .glass-card-light {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.03), 0 8px 10px -6px rgba(124, 58, 237, 0.02);
+  }
+
+  .glass-card-dark {
+    background: rgba(17, 24, 39, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(37, 99, 235, 0.1);
+    box-shadow: 0 12px 35px -8px rgba(0, 0, 0, 0.3), 0 8px 20px -10px rgba(124, 58, 237, 0.15);
+  }
+
+  /* Custom subtle glows with beautiful royal blue, soft purple and teal blending */
+  .glow-purple-light {
+    box-shadow: 0 12px 35px -10px rgba(124, 58, 237, 0.2), 0 2px 5px rgba(0, 0, 0, 0.01);
+  }
+
+  .glow-purple-dark {
+    box-shadow: 0 12px 45px -12px rgba(124, 58, 237, 0.35);
+  }
+
+  .glow-royal-light {
+    box-shadow: 0 12px 35px -10px rgba(37, 99, 235, 0.2), 0 2px 5px rgba(0, 0, 0, 0.01);
+  }
+
+  .glow-royal-dark {
+    box-shadow: 0 12px 45px -12px rgba(37, 99, 235, 0.35);
+  }
+
+  .glow-teal-light {
+    box-shadow: 0 12px 35px -10px rgba(20, 184, 166, 0.2), 0 2px 5px rgba(0, 0, 0, 0.01);
+  }
+
+  .glow-teal-dark {
+    box-shadow: 0 12px 45px -12px rgba(20, 184, 166, 0.35);
+  }
+}
+
+/* Custom smooth vertical scrolling behavior */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+/* Custom styles for resume printing */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .print-page {
+    padding: 2cm !important;
+    background: white !important;
+    color: black !important;
+  }
+}
+
